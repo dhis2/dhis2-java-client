@@ -544,8 +544,8 @@ public class BaseDhis2 {
     addParameter(uriBuilder, "orgUnit", query.getOrgUnit());
     addParameter(uriBuilder, "orgUnitMode", query.getOuMode());
     addParameter(uriBuilder, "status", query.getStatus());
-    addParameter(uriBuilder, "occuredAfter", query.getOccurredAfter());
-    addParameter(uriBuilder, "occuredBefore", query.getOccurredBefore());
+    addParameter(uriBuilder, "occurredAfter", query.getOccurredAfter());
+    addParameter(uriBuilder, "occurredBefore", query.getOccurredBefore());
     addParameter(uriBuilder, "scheduledAfter", query.getScheduledAfter());
     addParameter(uriBuilder, "scheduledBefore", query.getScheduledBefore());
     addParameter(uriBuilder, "updatedAfter", query.getUpdatedAfter());

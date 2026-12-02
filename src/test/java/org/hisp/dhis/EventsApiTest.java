@@ -37,6 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Date;
 import java.util.List;
 import org.hisp.dhis.model.Note;
 import org.hisp.dhis.model.event.Event;
@@ -52,6 +53,7 @@ import org.hisp.dhis.response.Status;
 import org.hisp.dhis.response.event.ErrorReport;
 import org.hisp.dhis.response.event.EventResponse;
 import org.hisp.dhis.support.TestTags;
+import org.hisp.dhis.util.DateTimeUtils;
 import org.hisp.dhis.util.UidUtils;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -351,6 +353,29 @@ class EventsApiTest {
     // Check asc 'Female' first than 'Male'
     for (Event ev : events.getEvents()) {
       assertEquals("Female", ev.getDataValue("oZg33kd9taw"));
+    }
+  }
+
+  @Test
+  void testGetEventsOccurredAfter() {
+    Dhis2 dhis2 = new Dhis2(TestFixture.DEFAULT_CONFIG);
+    List<Order> order = List.of(Order.asc("oZg33kd9taw"), Order.desc("qrur9Dvnyt5"));
+    Date occurredAfter = DateTimeUtils.toDateTime("2025-04-10T00:00:00.000");
+    EventQuery query =
+        EventQuery.instance()
+            .setProgram("eBAyeGv0exc")
+            .setOccurredAfter(occurredAfter)
+            .setOrder(order)
+            .setPaging(new Paging(1, 10));
+
+    EventsResult events = dhis2.getEvents(query);
+
+    assertNotNull(events);
+    assertNotNull(events.getEvents());
+    assertSize(10, events.getEvents());
+
+    for (Event ev : events.getEvents()) {
+      assertTrue(occurredAfter.before(ev.getOccurredAt()));
     }
   }
 }
